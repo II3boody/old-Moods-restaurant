@@ -20,49 +20,39 @@
     <link rel="stylesheet" href="./css/menu.css">
     <link rel="icon" href="./imgs/logo-white.png">
     <title>Menu</title>
+    <link rel="stylesheet" href="./css/unified.css">
+    <link rel="stylesheet" href="./css/nav.css">
 </head>
 
 <body>
     <!-- nav -->
-    <nav>
-        <div class="menu-container">
-            <div class="menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="language-selector">
-                <button class="lang-btn" data-lang="en">En</button>
-            </div>
-            <div class="theme-selector">
-                <button class="theme-btn" data-theme="light"><i class="fa-solid fa-sun"></i></button>
-            </div>
+    <nav class="mn-bar">
+        <div class="mn-side">
+            <button type="button" class="mn-btn mn-open" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <button type="button" class="mn-btn lang-btn" data-lang="en">En</button>
+            <button type="button" class="mn-btn theme-btn" data-theme="light"><i class="fa-solid fa-sun"></i></button>
         </div>
-        <div class="off-screen-menu">
-            <div class="close-btn">&times;</div>
-            <ul>
-                <li><a href="index.html" data-i18n="home">Home</a></li>
-                <li><a href="menu.html" data-i18n="menu">Menu</a></li>
-                <li><a href="about.html" data-i18n="about">About</a></li>
-                <li><a href="contact.html" data-i18n="contact">Contact</a></li>
-                <li><a href="festival.html" data-i18n="festival">Festival</a></li>
-                <li><a href="review.html" data-i18n="review">Review</a></li>
-            </ul>
-        </div>
-        <div class="container">
-            <div class="logo">
-                <a href="home.html">
-                    <img id="logo" src="./imgs/logo-without-text-white.png" alt="MOODS Logo">
-                </a>
-            </div>
-            <div class="cart-icon">
-                <a href="cart.html">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span class="cart-count" id="cart-count">0</span>
-                </a>
-            </div>
+        <a class="mn-logo" href="index.html"><img id="logo" src="./imgs/logo-without-text-white.png" alt="MOODS Logo"></a>
+        <div class="mn-side mn-end">
+            <a class="mn-btn mn-cart" href="Cart.html" aria-label="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <div id="userNameDiv"></div>
         </div>
     </nav>
+    <aside class="mn-drawer" aria-label="Site menu">
+        <button type="button" class="mn-close" aria-label="Close menu">&times;</button>
+        <ul>
+            <li><a href="index.html" data-i18n="home">Home</a></li>
+            <li><a href="menu.html" data-i18n="menu">Menu</a></li>
+            <li><a href="about.html" data-i18n="about">About</a></li>
+            <li><a href="contact.html" data-i18n="contact">Contact</a></li>
+            <li><a href="festival.html" data-i18n="festival">Festival</a></li>
+            <li><a href="review.html" data-i18n="review">Review</a></li>
+        </ul>
+    </aside>
+    <div class="mn-overlay" hidden></div>
     <!-- nav -->
     <div id="addToCartToast">✔️ Added to cart</div>
     <section id="menu">
@@ -105,7 +95,7 @@
                         class="fa-brands fa-facebook-f"></i></a>
                 <a target="_blank" href="https://www.instagram.com/moodsqena"> <i
                         class="fa-brands fa-instagram"></i></a>
-                <a target="_blank" href="moods.restaurant.cafe@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+                <a target="_blank" href="mailto:moods.restaurant.cafe@gmail.com"><i class="fa-solid fa-envelope"></i></a>
             </div>
         </div>
         <div class="mid">
@@ -122,7 +112,7 @@
                     <li data-i18n="use">Terms of use</li>
                 </ul>
             </div>
-            <div class="right"><a href="index.html"><img src="./imgs/logo-without-text-black.png" alt=""></div></a>
+            <div class="right"><a href="index.html" aria-label="MOODS home"><img src="./imgs/logo-without-text-white.png" alt="MOODS Logo"></a></div>
         </div>
     </footer>
     <!-- footer -->
@@ -131,10 +121,12 @@
     <script src="./js/language.js"></script>
     <script src="./js/theme.js"></script>
     <script src="./js/script.js"></script>
-    <script src="./js/menu-translate.js"></script>
     <script>
         (function () { if (!window.chatbase || window.chatbase("getState") !== "initialized") { window.chatbase = (...arguments) => { if (!window.chatbase.q) { window.chatbase.q = [] } window.chatbase.q.push(arguments) }; window.chatbase = new Proxy(window.chatbase, { get(target, prop) { if (prop === "q") { return target.q } return (...args) => target(prop, ...args) } }) } const onLoad = function () { const script = document.createElement("script"); script.src = "https://www.chatbase.co/embed.min.js"; script.id = "Kaha7dGxUxw4aPdYLNsff"; script.domain = "www.chatbase.co"; document.body.appendChild(script) }; if (document.readyState === "complete") { onLoad() } else { window.addEventListener("load", onLoad) } })();
     </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/unified.js"></script>
+    <script src="./js/new-version.js"></script>
 </body>
 
 </html>

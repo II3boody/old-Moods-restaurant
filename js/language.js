@@ -181,16 +181,261 @@ function updateContent(lang) {
     element.textContent = translations[lang][key] || element.textContent;
   });
   const langBtn = document.querySelector(".lang-btn");
-  langBtn.textContent = lang === "en" ? "Ar" : "En";
-  langBtn.setAttribute("data-lang", lang === "en" ? "ar" : "en");
+  if (langBtn) {
+    langBtn.textContent = lang === "en" ? "Ar" : "En";
+    langBtn.setAttribute("data-lang", lang === "en" ? "ar" : "en");
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   const savedLang = localStorage.getItem("language") || "en";
   updateContent(savedLang);
-  document.querySelector(".lang-btn").addEventListener("click", () => {
-    const currentLang = document.querySelector(".lang-btn").getAttribute("data-lang");
+  document.querySelector(".lang-btn")?.addEventListener("click", () => {
+    const currentLang = document.querySelector(".lang-btn")?.getAttribute("data-lang") || "en";
     updateContent(currentLang);
     localStorage.setItem("language", currentLang);
+  });
+});
+
+// Generic bilingual layer for pages and JavaScript-rendered UI that do not
+// have translation keys.
+const uiText = {
+  en: {
+    "القائمة": "Menu",
+    "الصفحة الرئيسية": "Home",
+    "منيو": "Menu",
+    "حول": "About",
+    "التواصل": "Contact",
+    "الاحتفالات": "Festival",
+    "اراء العملاء": "Review",
+    "ARA": "AR",
+    "ع": "AR",
+    "مرحبا بك": "Welcome",
+    "زائر": "Guest",
+    "تسجيل الدخول": "Sign in",
+    "تسجيل الخروج": "Sign Out",
+    "إنشاء حساب": "Create account",
+    "أهلًا بعودتك": "Welcome back",
+    "سجل دخولك لحساب مودز": "Sign in to your MOODS account.",
+    "إنشاء حسابك": "Create your account",
+    "انضم إلى مودز واملأ اسمك وبيانات التواصل وكلمة مرور قوية.": "Join MOODS with your name, contact details and a strong password.",
+    "الاسم": "Name",
+    "رقم الموبايل": "Mobile number",
+    "البريد الإلكتروني": "Email",
+    "موقعك": "Your location",
+    "كلمة المرور": "Password",
+    "تأكيد كلمة المرور": "Confirm password",
+    "إنشاء الحساب": "Create account",
+    "لديك حساب بالفعل؟": "Already have an account?",
+    "تسجيل الدخول هنا": "Sign in",
+    "ليس لديك حساب؟": "No account?",
+    "سجل من هنا": "Register here",
+    "تابع التسوق": "Continue Shopping",
+    "سلتك": "Your Cart",
+    "المنتج": "Product",
+    "السعر": "Price",
+    "الكمية": "Quantity",
+    "الإجمالي": "Total",
+    "ملخص الطلب": "Order Summary",
+    "المجموع الفرعي": "Subtotal",
+    "الضريبة": "Tax",
+    "الدفع": "Checkout",
+    "سلّتك فارغة.": "Your cart is empty.",
+    "عرض": "View",
+    "الكمية:": "Quantity:",
+    "أضف للسلة": "Add to cart",
+    "سجل دخولك للطلب": "Sign in to order",
+    "تمت الإضافة للسلة": "Added to cart",
+    "✔️ تمت الإضافة للسلة": "✔️ Added to cart",
+    "سياسة الخصوصية": "Privacy Policy",
+    "بيان إمكانية الوصول": "Web Accessibility Statement",
+    "سياسة ملفات الارتباط": "Cookie Policy",
+    "شروط الاستخدام": "Terms of Use",
+    "ساري منذ 27 ديسمبر 2026": "Effective 27 December 2026",
+    "المعلومات التي قد نجمعها": "Information we may collect",
+    "كيف نستخدم المعلومات": "How information is used",
+    "تخزين البيانات ومشاركتها": "Data storage and sharing",
+    "اختياراتك": "Your choices",
+    "نهجنا في إمكانية الوصول": "Our accessibility approach",
+    "القيود المعروفة": "Known limitations",
+    "الملاحظات والمساعدة": "Feedback and assistance",
+    "بيانات المتصفح الأساسية": "Essential browser data",
+    "كيف تُستخدم بيانات المتصفح": "How browser data is used",
+    "إدارة البيانات": "Managing data",
+    "محتوى الطرف الثالث": "Third-party content",
+    "استخدام الموقع": "Website use",
+    "المنيو والمعلومات": "Menu and information",
+    "التقييمات والمحتوى المرسل": "Reviews and submissions",
+    "حدود المسؤولية": "Limitation",
+    "العودة للرئيسية": "Back to home",
+    "الاسم الأول": "First Name",
+    "الاسم الأخير": "Last Name",
+    "الموبايل": "Phone",
+    "اكتب رسالتك.": "Enter your message.",
+    "إرسال": "Send",
+    "صحيح": "Submitted"
+  },
+  ar: {
+    "Menu": "القائمة",
+    "Home": "الصفحة الرئيسية",
+    "menu": "منيو",
+    "about": "حول",
+    "Contact": "التواصل",
+    "Festival": "الاحتفالات",
+    "Review": "اراء العملاء",
+    "AR": "ع",
+    "Welcome": "مرحبا بك",
+    "Guest": "زائر",
+    "Sign in": "تسجيل الدخول",
+    "Sign Out": "تسجيل الخروج",
+    "Create account": "إنشاء حساب",
+    "Welcome back": "أهلًا بعودتك",
+    "Sign in to your MOODS account.": "سجل دخولك لحساب مودز",
+    "Create your account": "إنشاء حسابك",
+    "Join MOODS with your name, contact details and a strong password.": "انضم إلى مودز واملأ اسمك وبيانات التواصل وكلمة مرور قوية.",
+    "Name": "الاسم",
+    "Mobile number": "رقم الموبايل",
+    "Email": "البريد الإلكتروني",
+    "Your location": "موقعك",
+    "Password": "كلمة المرور",
+    "Confirm password": "تأكيد كلمة المرور",
+    "Already have an account?": "لديك حساب بالفعل؟",
+    "Register here": "سجل من هنا",
+    "No account?": "ليس لديك حساب؟",
+    "Continue Shopping": "تابع التسوق",
+    "Your Cart": "سلتك",
+    "Product": "المنتج",
+    "Price": "السعر",
+    "Quantity": "الكمية",
+    "Quantity:": "الكمية:",
+    "Total": "الإجمالي",
+    "Order Summary": "ملخص الطلب",
+    "Subtotal": "المجموع الفرعي",
+    "Tax": "الضريبة",
+    "Checkout": "الدفع",
+    "Your cart is empty.": "سلّتك فارغة.",
+    "View": "عرض",
+    "Add to cart": "أضف للسلة",
+    "Sign in to order": "سجل دخولك للطلب",
+    "Added to cart": "تمت الإضافة للسلة",
+    "✔️ Added to cart": "✔️ تمت الإضافة للسلة",
+    "Privacy Policy": "سياسة الخصوصية",
+    "Web Accessibility Statement": "بيان إمكانية الوصول",
+    "Cookie Policy": "سياسة ملفات الارتباط",
+    "Terms of Use": "شروط الاستخدام",
+    "Effective 27 December 2026": "ساري منذ 27 ديسمبر 2026",
+    "MOODS": "مودز",
+    "Information we may collect": "المعلومات التي قد نجمعها",
+    "How information is used": "كيف نستخدم المعلومات",
+    "Data storage and sharing": "تخزين البيانات ومشاركتها",
+    "Your choices": "اختياراتك",
+    "Contact": "التواصل",
+    "Our accessibility approach": "نهجنا في إمكانية الوصول",
+    "Known limitations": "القيود المعروفة",
+    "Feedback and assistance": "الملاحظات والمساعدة",
+    "Essential browser data": "بيانات المتصفح الأساسية",
+    "How browser data is used": "كيف تُستخدم بيانات المتصفح",
+    "Managing data": "إدارة البيانات",
+    "Third-party content": "محتوى الطرف الثالث",
+    "Website use": "استخدام الموقع",
+    "Menu and information": "المنيو والمعلومات",
+    "Reviews and submissions": "التقييمات والمحتوى المرسل",
+    "Limitation": "حدود المسؤولية",
+    "Back to home": "العودة للرئيسية",
+    "Privacy Policy": "سياسة الخصوصية",
+    "Web Accessibility Statement": "بيان إمكانية الوصول",
+    "Cookie Policy": "سياسة ملفات الارتباط",
+    "Terms of Use": "شروط الاستخدام",
+    "Information we may collect": "المعلومات التي قد نجمعها",
+    "How information is used": "كيف نستخدم المعلومات",
+    "Data storage and sharing": "تخزين البيانات ومشاركتها",
+    "Your choices": "اختياراتك",
+    "Our accessibility approach": "نهجنا في إمكانية الوصول",
+    "Known limitations": "القيود المعروفة",
+    "Feedback and assistance": "الملاحظات والمساعدة",
+    "Essential browser data": "بيانات المتصفح الأساسية",
+    "How browser data is used": "كيف تُستخدم بيانات المتصفح",
+    "Managing data": "إدارة البيانات",
+    "Third-party content": "محتوى الطرف الثالث",
+    "Website use": "استخدام الموقع",
+    "Menu and information": "المنيو والمعلومات",
+    "Reviews and submissions": "التقييمات والمحتوى المرسل",
+    "Limitation": "حدود المسؤولية",
+    "First Name": "الاسم الأول",
+    "Last Name": "الاسم الأخير",
+    "Phone": "الموبايل",
+    "Enter your message.": "اكتب رسالتك.",
+    "Send": "إرسال",
+    "Submitted": "تم الإرسال"
+  }
+};
+
+function translateTextNodes(root) {
+  if (!root) return;
+  const lang = document.documentElement.lang || "en";
+  const treeWalker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (treeWalker.nextNode()) nodes.push(treeWalker.currentNode);
+  nodes.forEach(node => {
+    if (node.parentElement?.closest("script,style,noscript,option")) return;
+    const text = node.textContent.replace(/\s+/g, " ").trim();
+    if (!text || !uiText[lang]?.[text]) return;
+    node.textContent = node.textContent.replace(text, uiText[lang][text]);
+  });
+  root.querySelectorAll?.("[placeholder]").forEach(element => {
+    const placeholder = element.getAttribute("placeholder");
+    if (uiText[lang]?.[placeholder]) {
+      element.setAttribute("placeholder", uiText[lang][placeholder]);
+    }
+  });
+  root.querySelectorAll?.("[value]").forEach(element => {
+    if (element.tagName === "INPUT" && ["submit", "button"].includes(element.type)) {
+      const value = element.value;
+      if (uiText[lang]?.[value]) element.value = uiText[lang][value];
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  translateTextNodes(document.body);
+
+  const policyHeader = document.querySelector(".policy-header");
+  if (policyHeader && !policyHeader.querySelector(".lang-btn")) {
+    const policyLang = document.createElement("button");
+    policyLang.type = "button";
+    policyLang.className = "mn-btn lang-btn policy-lang";
+    policyLang.setAttribute("aria-label", "Change language");
+    policyLang.setAttribute("data-lang", document.documentElement.lang === "ar" ? "en" : "ar");
+    policyLang.textContent = document.documentElement.lang === "ar" ? "En" : "Ar";
+    policyHeader.appendChild(policyLang);
+
+    policyLang.addEventListener("click", () => {
+      const next = policyLang.getAttribute("data-lang") || "en";
+      updateContent(next);
+      localStorage.setItem("language", next);
+      policyLang.textContent = next === "en" ? "Ar" : "En";
+      policyLang.setAttribute("data-lang", next === "en" ? "ar" : "en");
+      translateTextNodes(document.body);
+    });
+  }
+
+  const observer = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) translateTextNodes(node);
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent.replace(/\s+/g, " ").trim();
+          const lang = document.documentElement.lang || "en";
+          if (text && uiText[lang]?.[text]) {
+            node.textContent = uiText[lang][text];
+          }
+        }
+      });
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  document.querySelector(".lang-btn")?.addEventListener("click", () => {
+    setTimeout(() => translateTextNodes(document.body), 0);
   });
 });

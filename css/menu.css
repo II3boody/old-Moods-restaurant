@@ -47,62 +47,6 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-.cart-icon {
-    position: absolute;
-    right: 2%;
-}
-
-html[lang="ar"] .cart-icon {
-    left: 2%;
-    right: auto;
-}
-
-.cart-icon a {
-    position: relative;
-    display: inline-block;
-    color: var(--white);
-    text-decoration: none;
-    font-size: 24px;
-}
-
-.cart-icon i {
-    font-size: 26px;
-    color: var(--yellow);
-    transition: var(--transition);
-    -webkit-transition: var(--transition);
-    -moz-transition: var(--transition);
-    -ms-transition: var(--transition);
-    -o-transition: var(--transition);
-}
-
-.cart-icon:hover i {
-    color: var(--yellow-alt);
-    transform: scale(1.2);
-    -webkit-transform: scale(1.2);
-    -moz-transform: scale(1.2);
-    -ms-transform: scale(1.2);
-    -o-transform: scale(1.2);
-}
-
-
-.cart-count {
-    position: absolute;
-    top: -10px;
-    right: -12px;
-    background-color: var(--yellow);
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 3px 6px;
-    border-radius: var(--half-rad);
-    border: 2px solid var(--border-color);
-    min-width: 18px;
-    text-align: center;
-    line-height: 1;
-    transition: var(--transition);
-}
-
-
 #menu .container:first-child {
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 10px;

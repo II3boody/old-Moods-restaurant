@@ -624,6 +624,13 @@ const products = [
 const container = document.getElementById("menuContainer");
 
 function addToCart(name, price, quantity) {
+    const loggedIn = localStorage.getItem("loggedInUser") ||
+        localStorage.getItem("loggedInUserName");
+    if (!loggedIn) {
+        window.location.href = "./sign-in.html";
+        return false;
+    }
+
     const cart = JSON.parse(localStorage.getItem('itemsInCart')) || [];
 
     const existingItem = cart.find(item => item.name === name);
@@ -634,6 +641,7 @@ function addToCart(name, price, quantity) {
     }
 
     localStorage.setItem('itemsInCart', JSON.stringify(cart));
+    return true;
 }
 
 products.forEach(prod => {
@@ -741,9 +749,18 @@ products.forEach(prod => {
 
     var cartBtn = document.createElement("button");
     cartBtn.className = "btn-shape";
-    cartBtn.textContent = "Add to cart";
+    const isLoggedIn = localStorage.getItem("loggedInUser") ||
+        localStorage.getItem("loggedInUserName");
+    cartBtn.textContent = isLoggedIn ? "Add to cart" : "Sign in to order";
 
     cartBtn.addEventListener("click", () => {
+        const loggedIn = localStorage.getItem("loggedInUser") ||
+            localStorage.getItem("loggedInUserName");
+        if (!loggedIn) {
+            window.location.href = "./sign-in.html";
+            return;
+        }
+
         const title = prod.title;
         const priceEGP = prod.price;
         const qty = parseInt(popup.querySelector('.quantity').textContent, 10);

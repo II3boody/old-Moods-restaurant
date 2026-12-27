@@ -1,4 +1,32 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const language = document.documentElement.lang === "ar" ? "ar" : "en";
+    const text = {
+        ar: {
+            empty: "سلّتك فارغة.",
+            alertEmpty: "🛒 سلّتك فارغة.",
+            placed: "✅ تم تأكيد طلبك بنجاح.",
+            subtotal: "المجموع الفرعي:",
+            tax: "الضريبة:",
+            total: "الإجمالي:"
+        },
+        en: {
+            empty: "Your cart is empty.",
+            alertEmpty: "🛒 Your cart is empty.",
+            placed: "✅ Thank you! Your order has been placed.",
+            subtotal: "Subtotal:",
+            tax: "Tax:",
+            total: "Total:"
+        }
+    }[language];
+
+    const loggedIn = localStorage.getItem("loggedInUser") ||
+        localStorage.getItem("loggedInUserName");
+    if (!loggedIn) {
+        localStorage.removeItem("itemsInCart");
+        window.location.replace("./sign-in.html");
+        return;
+    }
+
     const tbody = document.querySelector("#mybody");
     const subtotalEl = document.getElementById("subtotal");
     const taxEl = document.getElementById("tax");
@@ -21,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let subtotal = 0;
 
         if (cartItems.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Your cart is empty.</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">${text.empty}</td></tr>`;
         }
 
         cartItems.forEach((item, index) => {
@@ -63,11 +91,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     checkoutBtn.addEventListener("click", () => {
         if (cartItems.length === 0) {
-            alert("🛒 Your cart is empty.");
+            alert(text.alertEmpty);
             return;
         }
 
-        alert("✅ Thank you! Your order has been placed.");
+        alert(text.placed);
 
         // Optional: clear cart
         cartItems = [];

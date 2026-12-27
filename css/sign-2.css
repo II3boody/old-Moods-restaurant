@@ -188,3 +188,47 @@ section .container {
     cursor: pointer;
     font-size: 0.9rem;
 }
+
+/* Auth validation */
+section,
+#register {
+    height: auto;
+    min-height: 100vh;
+}
+
+.register-container input.invalid { border-color: #e5484d; }
+.register-container input.valid { border-color: #2e9e5b; }
+
+.field-error {
+    display: block;
+    color: #e5484d;
+    font-size: 0.85rem;
+}
+
+.password-wrap {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+}
+
+.password-wrap input { flex: 1; min-width: 0; }
+
+.register-container .toggle-password {
+    width: auto;
+    margin: 0 0 5px;
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+}
+
+.password-rules {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.password-rules li::before { content: "✗ "; color: #e5484d; }
+.password-rules li.ok::before { content: "✓ "; color: #2e9e5b; }
+
+.register-container button:disabled { opacity: 0.6; cursor: wait; }

@@ -1,0 +1,174 @@
+/* Sign in + Register. Loaded after unified.css */
+.auth-page {
+    --card: #fff;
+    --ink: #14110f;
+    --field: #fffaf2;
+    --line: #e6dccd;
+    --muted: #786c60;
+    --flame: #fbb04d;
+    --link: #a85a00;
+    --bad: #c9302c;
+    --good: #23804a;
+    --page: #fffaf2;
+    padding-top: 80px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Sansation", Tahoma, sans-serif;
+}
+
+html[data-theme="dark"] .auth-page {
+    --card: #1d1916;
+    --ink: #fffaf2;
+    --field: #14110f;
+    --line: #453c34;
+    --muted: #b7aa9c;
+    --link: #fbb04d;
+    --bad: #ff7b76;
+    --good: #5fd08c;
+    --page: #0f0d0b;
+}
+
+.auth {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    place-items: center;
+    padding: 40px 16px;
+}
+
+.auth-card {
+    width: min(100%, 960px);
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+/* Brand side */
+.auth-brand {
+    background: #14110f;
+    color: #fffaf2;
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* A plate, seen from above */
+.auth-brand::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    aspect-ratio: 1;
+    top: -90px;
+    inset-inline-end: -90px;
+    border-radius: 50%;
+    background: #fbb04d;
+    box-shadow: 0 0 0 22px #14110f, 0 0 0 25px #fbb04d;
+}
+
+.auth-brand h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+.auth-brand p { margin: 0; color: #cfc3b5; line-height: 1.6; }
+
+/* Form side */
+.auth-form { padding: 40px; }
+
+.auth-form form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+    align-content: start;
+}
+
+.field { min-width: 0; }
+.field.wide, .auth-form button[type="submit"], .message, .switch { grid-column: 1 / -1; }
+#signin-form { grid-template-columns: 1fr; }
+
+.field label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.9rem; }
+
+.field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+}
+
+.field input:focus { border-color: var(--flame); }
+.field input.valid { border-color: var(--good); }
+.field input.invalid { border-color: var(--bad); }
+
+.password-wrap { position: relative; }
+.password-wrap input { padding-inline-end: 70px; }
+
+.toggle-password {
+    position: absolute;
+    inset-inline-end: 6px;
+    top: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--link);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.field-error { display: block; color: var(--bad); font-size: 0.8rem; margin-top: 4px; }
+.field-error:empty { display: none; }
+
+.password-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+    padding: 0;
+    margin: 8px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+.password-rules li::before { content: "○ "; }
+.password-rules li.ok { color: var(--good); }
+.password-rules li.ok::before { content: "✓ "; }
+
+.auth-form button[type="submit"] {
+    height: 52px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--flame);
+    color: #14110f;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.auth-form button[type="submit"]:hover { background: #f09b2b; }
+.auth-form button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+
+.message { margin: 0; text-align: center; font-weight: 700; }
+.message:empty { display: none; }
+
+.switch { margin: 0; text-align: center; color: var(--muted); }
+.switch a { color: var(--link); font-weight: 700; }
+
+@media (max-width: 760px) {
+    .auth-card { grid-template-columns: 1fr; }
+    .auth-brand { padding: 28px 24px; min-height: 180px; }
+    .auth-brand::before { width: 170px; top: -70px; inset-inline-end: -50px; }
+    .auth-form { padding: 28px 20px; }
+    .auth-form form { grid-template-columns: 1fr; }
+    .password-rules { grid-template-columns: 1fr; }
+}

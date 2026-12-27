@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderTestimonials();
 
     // Form submission
+    if (!reviewForm) return;
     reviewForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const name = document.getElementById('name').value.trim();
